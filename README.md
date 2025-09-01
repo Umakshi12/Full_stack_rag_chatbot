@@ -186,22 +186,5 @@ pytest
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 🙏 Acknowledgments
 
-- [LangChain](https://langchain.com/) for the AI framework
-- [LangGraph](https://langchain.com/langgraph) for workflow orchestration
-- [FastAPI](https://fastapi.tiangolo.com/) for the web framework
-- [Supabase](https://supabase.com/) for vector database
-- [OpenAI](https://openai.com/) for language models
 
-## 🆘 Support
-
-If you encounter any issues or have questions:
-
-1. Check the [Issues](../../issues) page
-2. Review the documentation in the `backend/` and `frontend/` directories
-3. Create a new issue with detailed information about your problem
-
----
-
-**Happy chatting with your PDFs! 📄💬**
