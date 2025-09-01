@@ -1,0 +1,48 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["**/.env*"],
+  "pipeline": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "test": {
+      "dependsOn": ["^test"],
+      "outputs": ["coverage/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "clean": {
+      "cache": false
+    },
+    "backend:dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "backend:test": {
+      "dependsOn": ["^build"],
+      "outputs": ["backend/.pytest_cache/**"]
+    },
+    "frontend:dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "frontend:build": {
+      "dependsOn": ["^build"]
+    },
+    "install:python": {
+      "cache": false
+    },
+    "setup:env": {
+      "cache": false
+    },
+    "demo": {
+      "cache": false
+    }
+  }
+}

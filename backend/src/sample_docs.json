@@ -1,0 +1,10 @@
+[
+  {
+    "pageContent": "Sample document content about company filings and financials.",
+    "metadata": {"source": "./sample.pdf", "loc": {"pageNumber": 1}}
+  },
+  {
+    "pageContent": "Another sample page discussing risk factors and market conditions.",
+    "metadata": {"source": "./sample.pdf", "loc": {"pageNumber": 2}}
+  }
+]

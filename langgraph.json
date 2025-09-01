@@ -1,0 +1,12 @@
+{
+  "python_version": "3.11",
+  "graphs": {
+    "ingestion_graph": "./backend/src/ingestion_graph/graph.py:graph",
+    "retrieval_graph": "./backend/src/retrieval_graph/graph.py:graph"
+  },
+  "env": ".env",
+  "dependencies": ["./backend"],
+  "project_name": "ai-pdf-chatbot",
+  "description": "AI PDF Chatbot with LangGraph workflows for document ingestion and retrieval",
+  "version": "1.0.0"
+}

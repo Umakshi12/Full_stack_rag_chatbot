@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI PDF Chatbot (Python Frontend)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    #log { white-space: pre-wrap; border: 1px solid #ddd; padding: 1rem; height: 240px; overflow: auto; }
+    input, button { padding: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>AI PDF Chatbot</h1>
+  <section>
+    <h2>Upload PDFs</h2>
+    <form id="upload-form">
+      <input id="files" type="file" name="files" accept="application/pdf" multiple />
+      <button type="submit">Ingest</button>
+    </form>
+    <div id="upload-status"></div>
+  </section>
+
+  <section>
+    <h2>Chat</h2>
+    <form id="chat-form">
+      <input id="message" name="message" placeholder="Ask a question..." size="50" />
+      <button type="submit">Send</button>
+    </form>
+    <div id="log"></div>
+  </section>
+
+<script>
+const uploadForm = document.getElementById('upload-form');
+const uploadStatus = document.getElementById('upload-status');
+const chatForm = document.getElementById('chat-form');
+const log = document.getElementById('log');
+
+uploadForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const files = document.getElementById('files').files;
+  const fd = new FormData();
+  for (const f of files) fd.append('files', f);
+  const res = await fetch('/api/ingest', { method: 'POST', body: fd });
+  const data = await res.json();
+  uploadStatus.textContent = data.message || 'Ingestion complete';
+});
+
+chatForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  log.textContent = '';
+  const msg = document.getElementById('message').value;
+  const fd = new FormData();
+  fd.append('message', msg);
+  const resp = await fetch('/api/chat', { method: 'POST', body: fd });
+  const reader = resp.body.getReader();
+  const decoder = new TextDecoder();
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    const chunk = decoder.decode(value);
+    log.textContent += chunk;
+    log.scrollTop = log.scrollHeight;
+  }
+});
+</script>
+</body>
+</html>
